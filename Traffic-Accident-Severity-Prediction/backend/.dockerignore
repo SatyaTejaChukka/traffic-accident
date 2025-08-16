@@ -1,0 +1,30 @@
+# Git files
+.git
+.gitignore
+
+# Docker files
+Dockerfile
+.dockerignore
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environment
+.env
+env/
+venv/
+
+# IDE and OS specific files
+.idea/
+.vscode/
+.DS_Store
+
+# Data and notebooks should not be in the backend image
+data/
+notebooks/
+
+# Local development files
+README.md

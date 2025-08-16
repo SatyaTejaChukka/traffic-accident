@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traffic Accident Severity Prediction</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <header>
+        <h1>Traffic Accident Severity Prediction</h1>
+        <p>Enter the conditions of a traffic incident to predict its severity.</p>
+    </header>
+
+    <main>
+        <div class="container">
+            <form id="prediction-form">
+                <h2>Incident Details</h2>
+
+                <div class="form-grid">
+                    <!-- Weather Conditions -->
+                    <div class="form-group">
+                        <label for="temperature">Temperature (°F)</label>
+                        <input type="number" id="temperature" name="Temperature(F)" step="0.1" required value="35.0">
+                    </div>
+                    <div class="form-group">
+                        <label for="wind-chill">Wind Chill (°F)</label>
+                        <input type="number" id="wind-chill" name="Wind_Chill(F)" step="0.1" value="30.0">
+                    </div>
+                    <div class="form-group">
+                        <label for="humidity">Humidity (%)</label>
+                        <input type="number" id="humidity" name="Humidity(%)" min="0" max="100" required value="80">
+                    </div>
+                    <div class="form-group">
+                        <label for="pressure">Pressure (in)</label>
+                        <input type="number" id="pressure" name="Pressure(in)" step="0.01" required value="29.5">
+                    </div>
+                    <div class="form-group">
+                        <label for="visibility">Visibility (mi)</label>
+                        <input type="number" id="visibility" name="Visibility(mi)" step="0.1" min="0" required value="10.0">
+                    </div>
+                    <div class="form-group">
+                        <label for="wind-speed">Wind Speed (mph)</label>
+                        <input type="number" id="wind-speed" name="Wind_Speed(mph)" step="0.1" min="0" required value="5.0">
+                    </div>
+                    <div class="form-group">
+                        <label for="precipitation">Precipitation (in)</label>
+                        <input type="number" id="precipitation" name="Precipitation(in)" step="0.01" min="0" value="0.1">
+                    </div>
+
+                    <!-- Time Conditions -->
+                    <div class="form-group">
+                        <label for="hour">Hour of Day (0-23)</label>
+                        <input type="number" id="hour" name="Hour" min="0" max="23" required value="17">
+                    </div>
+                    <div class="form-group">
+                        <label for="day-of-week">Day of Week</label>
+                        <select id="day-of-week" name="Day_of_Week" required>
+                            <option value="0">Monday</option>
+                            <option value="1">Tuesday</option>
+                            <option value="2" selected>Wednesday</option>
+                            <option value="3">Thursday</option>
+                            <option value="4">Friday</option>
+                            <option value="5">Saturday</option>
+                            <option value="6">Sunday</option>
+                        </select>
+                    </div>
+                </div>
+
+                <h3>Road Conditions & Points of Interest</h3>
+                <div class="checkbox-grid">
+                    <div class="checkbox-group"><input type="checkbox" id="amenity" name="Amenity"><label for="amenity">Amenity</label></div>
+                    <div class="checkbox-group"><input type="checkbox" id="bump" name="Bump"><label for="bump">Bump</label></div>
+                    <div class="checkbox-group"><input type="checkbox" id="crossing" name="Crossing" checked><label for="crossing">Crossing</label></div>
+                    <div class="checkbox-group"><input type="checkbox" id="give-way" name="Give_Way"><label for="give-way">Give Way</label></div>
+                    <div class="checkbox-group"><input type="checkbox" id="junction" name="Junction"><label for="junction">Junction</label></div>
+                    <div class="checkbox-group"><input type="checkbox" id="no-exit" name="No_Exit"><label for="no-exit">No Exit</label></div>
+                    <div class="checkbox-group"><input type="checkbox" id="railway" name="Railway"><label for="railway">Railway</label></div>
+                    <div class="checkbox-group"><input type="checkbox" id="roundabout" name="Roundabout"><label for="roundabout">Roundabout</label></div>
+                    <div class="checkbox-group"><input type="checkbox" id="station" name="Station"><label for="station">Station</label></div>
+                    <div class="checkbox-group"><input type="checkbox" id="stop" name="Stop"><label for="stop">Stop</label></div>
+                    <div class="checkbox-group"><input type="checkbox" id="traffic-calming" name="Traffic_Calming"><label for="traffic-calming">Traffic Calming</label></div>
+                    <div class="checkbox-group"><input type="checkbox" id="traffic-signal" name="Traffic_Signal" checked><label for="traffic-signal">Traffic Signal</label></div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="submit-btn">Predict Severity</button>
+                    <button type="reset" id="reset-btn">Reset</button>
+                </div>
+            </form>
+
+            <div id="result-container" class="result-container">
+                <h2>Prediction Result</h2>
+                <div id="loader" class="loader" style="display: none;"></div>
+                <div id="error-message" class="error-message" style="display: none;"></div>
+                <div id="prediction-output"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>A Full-Stack Application by Gemini</p>
+    </footer>
+
+    <script src="js/result.js"></script>
+    <script src="js/form.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
