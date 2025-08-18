@@ -1,0 +1,53 @@
+# Virtual environment
+venv/
+env/
+.venv/
+.env/
+
+# Elastic Beanstalk Files
+.elasticbeanstalk/
+app_versions/
+
+# Large model files - will be uploaded separately  
+model/model.pkl
+
+# But allow dummy model for deployment
+!model/model_dummy.pkl
+
+# Development files
+debug_model.py
+test_api.py
+start_server.py
+create_dummy_model.py
+
+# Cache files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Git files
+.git/
+.gitignore
+
+# Logs
+*.log
+
+# Data files (if any)
+data/
+*.csv
+*.json
+*.xlsx
+# Allow model files for download

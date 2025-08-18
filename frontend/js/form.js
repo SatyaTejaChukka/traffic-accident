@@ -46,29 +46,29 @@ function getFormData() {
         return null;
     }
 
-    // The backend schema uses aliases. We need to create the correct payload.
+    // The backend expects simple field names without aliases
     const payload = {
-        "Temperature(F)": data["Temperature(F)"],
-        "Wind_Chill(F)": data["Wind_Chill(F)"],
-        "Humidity(%)": data["Humidity(%)"],
-        "Pressure(in)": data["Pressure(in)"],
-        "Visibility(mi)": data["Visibility(mi)"],
-        "Wind_Speed(mph)": data["Wind_Speed(mph)"],
-        "Precipitation(in)": data["Precipitation(in)"],
-        "Amenity": data["Amenity"],
-        "Bump": data["Bump"],
-        "Crossing": data["Crossing"],
-        "Give_Way": data["Give_Way"],
-        "Junction": data["Junction"],
-        "No_Exit": data["No_Exit"],
-        "Railway": data["Railway"],
-        "Roundabout": data["Roundabout"],
-        "Station": data["Station"],
-        "Stop": data["Stop"],
-        "Traffic_Calming": data["Traffic_Calming"],
-        "Traffic_Signal": data["Traffic_Signal"],
-        "Hour": parseInt(data["Hour"]),
-        "Day_of_Week": parseInt(data["Day_of_Week"])
+        "temperature": data["Temperature(F)"],
+        "wind_chill": data["Wind_Chill(F)"],
+        "humidity": data["Humidity(%)"],
+        "pressure": data["Pressure(in)"],
+        "visibility": data["Visibility(mi)"],
+        "wind_speed": data["Wind_Speed(mph)"],
+        "precipitation": data["Precipitation(in)"],
+        "amenity": data["Amenity"],
+        "bump": data["Bump"],
+        "crossing": data["Crossing"],
+        "give_way": data["Give_Way"],
+        "junction": data["Junction"],
+        "no_exit": data["No_Exit"],
+        "railway": data["Railway"],
+        "roundabout": data["Roundabout"],
+        "station": data["Station"],
+        "stop": data["Stop"],
+        "traffic_calming": data["Traffic_Calming"],
+        "traffic_signal": data["Traffic_Signal"],
+        "hour": parseInt(data["Hour"]),
+        "day_of_week": parseInt(data["Day_of_Week"])
     };
 
     return payload;

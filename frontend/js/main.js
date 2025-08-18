@@ -3,7 +3,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const resetButton = document.getElementById('reset-btn');
 
     // The backend API endpoint
-    const API_URL = 'http://localhost:8000/api/predict';
+    const API_URL = 'https://traffic-accident-env.eba-5jqu9da2.us-west-2.elasticbeanstalk.com/predict';
 
     if (predictionForm) {
         predictionForm.addEventListener('submit', async (event) => {
