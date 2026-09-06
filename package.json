@@ -1,0 +1,11 @@
+{
+  "name": "crashguard-ai",
+  "version": "2.0.0",
+  "description": "Traffic Incident Severity & Emergency Dispatch Intelligence Platform",
+  "scripts": {
+    "build": "node build-env.js"
+  },
+  "keywords": ["traffic", "accident", "fastapi", "machine-learning", "vercel", "render"],
+  "author": "SatyaTejaChukka",
+  "license": "MIT"
+}
