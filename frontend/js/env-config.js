@@ -1,5 +1,4 @@
-// Runtime environment placeholder.
-// Automatically updated by Vercel build-env.js or resolved at runtime via /api/config.
-window.__ENV__ = window.__ENV__ || {
+// Injected at build time by Vercel environment variables
+window.__ENV__ = Object.assign(window.__ENV__ || {}, {
   BACKEND_API_URL: ""
-};
+});

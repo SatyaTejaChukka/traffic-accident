@@ -9,16 +9,37 @@ const apiUrl = (
   ''
 ).trim().replace(/\/+$/, '');
 
-const content = `// Injected at build time by Vercel environment variables
+const envScriptContent = `// Injected at build time by Vercel environment variables
 window.__ENV__ = Object.assign(window.__ENV__ || {}, {
   BACKEND_API_URL: ${JSON.stringify(apiUrl)}
 });
 `;
 
-const target = path.join(__dirname, 'js', 'env-config.js');
-try {
-  fs.writeFileSync(target, content, 'utf8');
-  console.log(`[CrashGuard Build] Injected BACKEND_API_URL into ${target}`);
-} catch (err) {
-  console.warn(`[CrashGuard Build] Could not write to ${target}:`, err.message);
+// 1. Update js/env-config.js
+const jsDir = path.join(__dirname, 'js');
+if (fs.existsSync(jsDir)) {
+  fs.writeFileSync(path.join(jsDir, 'env-config.js'), envScriptContent, 'utf8');
 }
+
+// 2. Prepare public directory
+const publicDir = path.join(__dirname, 'public');
+if (!fs.existsSync(publicDir)) {
+  fs.mkdirSync(publicDir, { recursive: true });
+}
+
+// Copy current directory assets (except public itself) into public
+const entries = fs.readdirSync(__dirname, { withFileTypes: true });
+entries.forEach(entry => {
+  if (entry.name !== 'public' && entry.name !== 'node_modules' && entry.name !== '.git') {
+    const src = path.join(__dirname, entry.name);
+    const dest = path.join(publicDir, entry.name);
+    fs.cpSync(src, dest, { recursive: true });
+  }
+});
+
+const publicJsDir = path.join(publicDir, 'js');
+if (fs.existsSync(publicJsDir)) {
+  fs.writeFileSync(path.join(publicJsDir, 'env-config.js'), envScriptContent, 'utf8');
+}
+
+console.log(`[CrashGuard Build] Generated public directory in frontend`);

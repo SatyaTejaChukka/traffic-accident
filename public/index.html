@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CrashGuard AI - Intelligent Traffic Accident Severity Prediction and Emergency Dispatch Decision Support Platform">
+  <meta name="theme-color" content="#0a0e17">
+  <title>CrashGuard AI - Traffic Incident Severity Assessment</title>
+  
+  <!-- Modern Typography from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="site-header">
+      <div class="brand-wrapper">
+        <div class="brand-icon">🛡️</div>
+        <div>
+          <h1 class="brand-title">CrashGuard AI</h1>
+          <p class="brand-subtitle">Traffic Incident Severity & Emergency Dispatch Intelligence</p>
+        </div>
+      </div>
+
+      <nav class="nav-actions">
+        <!-- Live Backend Connectivity Pill -->
+        <div id="backend-health-pill" class="health-pill" title="Click to view API Settings & Status">
+          <span id="health-dot" class="status-dot status-waking"></span>
+          <span id="health-status-text">Connecting...</span>
+        </div>
+
+        <!-- API Connection Settings Button -->
+        <button type="button" id="btn-open-settings" class="btn-icon" title="API Settings">
+          ⚙️
+        </button>
+      </nav>
+    </header>
+
+    <!-- Render Cold Start Alert (Dynamic) -->
+    <div id="cold-start-banner" class="cold-start-banner" style="display: none;">
+      <div class="cold-start-content">
+        <span class="cold-start-icon">⏳</span>
+        <span><strong>Render Free Tier Cold-Start:</strong> The backend is spinning up from sleep (~30-45s). Please stand by, retrying automatically...</span>
+      </div>
+      <button type="button" id="btn-dismiss-cold-start" class="btn-icon" style="width: 28px; height: 28px; font-size: 0.8rem;">✕</button>
+    </div>
+
+    <!-- Quick Incident Evaluation Presets -->
+    <section class="presets-section">
+      <div class="section-label">⚡ 1-Click Evaluation Presets</div>
+      <div class="presets-grid" id="presets-container">
+        <!-- Generated dynamically or initialized -->
+        <button type="button" class="preset-chip" data-preset="winter_blizzard">
+          <span class="preset-icon">❄️</span>
+          <div class="preset-info">
+            <span class="preset-name">Winter Ice Blizzard</span>
+            <span class="preset-level">Level 4 - Critical (22°F, 36mph, Night)</span>
+          </div>
+        </button>
+        <button type="button" class="preset-chip" data-preset="rush_hour_rain">
+          <span class="preset-icon">🌧️</span>
+          <div class="preset-info">
+            <span class="preset-name">Rush Hour Rain</span>
+            <span class="preset-level">Level 3 - Serious (Rain, Junction, 17:00)</span>
+          </div>
+        </button>
+        <button type="button" class="preset-chip" data-preset="foggy_crossroad">
+          <span class="preset-icon">🌫️</span>
+          <div class="preset-info">
+            <span class="preset-name">Dense Fog Transit</span>
+            <span class="preset-level">Level 2 - Moderate (0.9mi Fog, Crossing)</span>
+          </div>
+        </button>
+        <button type="button" class="preset-chip" data-preset="sunny_suburban">
+          <span class="preset-icon">☀️</span>
+          <div class="preset-info">
+            <span class="preset-name">Clear Suburban Midday</span>
+            <span class="preset-level">Level 1 - Minor (74°F, Dry, Calm)</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Main Workspace Grid -->
+    <main class="workspace-grid">
+      <!-- Left Column: Input Form -->
+      <section class="form-column">
+        <form id="incident-form" autocomplete="off">
+          
+          <!-- Card 1: Environmental & Weather Analytics -->
+          <div class="glass-card">
+            <div class="card-title-group">
+              <span class="card-title-icon">🌤️</span>
+              <h2 class="card-title">Environmental & Meteorological Conditions</h2>
+            </div>
+
+            <div class="controls-grid">
+              <!-- Temperature -->
+              <div class="control-item">
+                <div class="control-header">
+                  <span class="control-label">Temperature</span>
+                  <span id="temp-badge" class="control-badge">70.0 °F</span>
+                </div>
+                <div class="slider-input-pair">
+                  <input type="range" id="temp-slider" min="-10" max="115" step="0.5" value="70">
+                  <input type="number" id="temperature" name="Temperature(F)" class="number-stepper" step="0.1" value="70.0" required>
+                </div>
+              </div>
+
+              <!-- Wind Chill -->
+              <div class="control-item">
+                <div class="control-header">
+                  <span class="control-label">Wind Chill</span>
+                  <span id="wind-chill-badge" class="control-badge">70.0 °F</span>
+                </div>
+                <div class="slider-input-pair">
+                  <input type="range" id="wind-chill-slider" min="-25" max="115" step="0.5" value="70">
+                  <input type="number" id="wind-chill" name="Wind_Chill(F)" class="number-stepper" step="0.1" value="70.0">
+                </div>
+              </div>
+
+              <!-- Visibility -->
+              <div class="control-item">
+                <div class="control-header">
+                  <span class="control-label">Visibility</span>
+                  <span id="vis-badge" class="control-badge">10.0 mi (Clear)</span>
+                </div>
+                <div class="slider-input-pair">
+                  <input type="range" id="vis-slider" min="0.1" max="10.0" step="0.1" value="10.0">
+                  <input type="number" id="visibility" name="Visibility(mi)" class="number-stepper" min="0" max="25" step="0.1" value="10.0" required>
+                </div>
+              </div>
+
+              <!-- Precipitation -->
+              <div class="control-item">
+                <div class="control-header">
+                  <span class="control-label">Precipitation</span>
+                  <span id="precip-badge" class="control-badge">0.00 in (Dry)</span>
+                </div>
+                <div class="slider-input-pair">
+                  <input type="range" id="precip-slider" min="0.0" max="2.0" step="0.01" value="0.0">
+                  <input type="number" id="precipitation" name="Precipitation(in)" class="number-stepper" min="0" step="0.01" value="0.00">
+                </div>
+              </div>
+
+              <!-- Wind Speed -->
+              <div class="control-item">
+                <div class="control-header">
+                  <span class="control-label">Wind Speed</span>
+                  <span id="wind-speed-badge" class="control-badge">5.0 mph</span>
+                </div>
+                <div class="slider-input-pair">
+                  <input type="range" id="wind-speed-slider" min="0" max="65" step="1" value="5">
+                  <input type="number" id="wind-speed" name="Wind_Speed(mph)" class="number-stepper" min="0" step="0.5" value="5.0" required>
+                </div>
+              </div>
+
+              <!-- Humidity -->
+              <div class="control-item">
+                <div class="control-header">
+                  <span class="control-label">Humidity</span>
+                  <span id="humidity-badge" class="control-badge">50 %</span>
+                </div>
+                <div class="slider-input-pair">
+                  <input type="range" id="humidity-slider" min="0" max="100" step="1" value="50">
+                  <input type="number" id="humidity" name="Humidity(%)" class="number-stepper" min="0" max="100" value="50" required>
+                </div>
+              </div>
+
+              <!-- Atmospheric Pressure -->
+              <div class="control-item">
+                <div class="control-header">
+                  <span class="control-label">Pressure</span>
+                  <span id="pressure-badge" class="control-badge">29.92 in</span>
+                </div>
+                <div class="slider-input-pair">
+                  <input type="range" id="pressure-slider" min="28.0" max="31.5" step="0.02" value="29.92">
+                  <input type="number" id="pressure" name="Pressure(in)" class="number-stepper" step="0.01" value="29.92" required>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Temporal & Traffic Congestion Dynamics -->
+          <div class="glass-card">
+            <div class="card-title-group">
+              <span class="card-title-icon">🕒</span>
+              <h2 class="card-title">Temporal & Traffic Congestion Dynamics</h2>
+            </div>
+
+            <div class="clock-selector">
+              <div class="time-readout">
+                <div class="time-display" id="time-display-text">12:00 PM</div>
+                <span class="time-period-tag" id="time-period-badge">☀️ Midday Traffic</span>
+              </div>
+              <input type="range" id="hour-slider" min="0" max="23" step="1" value="12">
+              <input type="hidden" id="hour" name="Hour" value="12">
+            </div>
+
+            <!-- Day of Week selector -->
+            <div class="day-pills-row">
+              <button type="button" class="day-pill-btn" data-day="0">Mon</button>
+              <button type="button" class="day-pill-btn" data-day="1">Tue</button>
+              <button type="button" class="day-pill-btn active" data-day="2">Wed</button>
+              <button type="button" class="day-pill-btn" data-day="3">Thu</button>
+              <button type="button" class="day-pill-btn" data-day="4">Fri</button>
+              <button type="button" class="day-pill-btn" data-day="5">Sat</button>
+              <button type="button" class="day-pill-btn" data-day="6">Sun</button>
+              <input type="hidden" id="day-of-week" name="Day_of_Week" value="2">
+            </div>
+          </div>
+
+          <!-- Card 3: Road Infrastructure & POI Hazards -->
+          <div class="glass-card">
+            <div class="card-title-group">
+              <span class="card-title-icon">🛣️</span>
+              <h2 class="card-title">Roadway Infrastructure & Hazard Points</h2>
+            </div>
+
+            <div class="hazards-grid">
+              <div class="hazard-toggle-card" data-field="Junction">
+                <span class="hazard-icon">🔀</span>
+                <span class="hazard-name">Junction</span>
+              </div>
+              <div class="hazard-toggle-card" data-field="Traffic_Signal">
+                <span class="hazard-icon">🚦</span>
+                <span class="hazard-name">Traffic Signal</span>
+              </div>
+              <div class="hazard-toggle-card" data-field="Railway">
+                <span class="hazard-icon">🚂</span>
+                <span class="hazard-name">Railway Crossing</span>
+              </div>
+              <div class="hazard-toggle-card" data-field="Crossing">
+                <span class="hazard-icon">🚸</span>
+                <span class="hazard-name">Pedestrian Cross</span>
+              </div>
+              <div class="hazard-toggle-card" data-field="Stop">
+                <span class="hazard-icon">🛑</span>
+                <span class="hazard-name">Stop Sign</span>
+              </div>
+              <div class="hazard-toggle-card" data-field="Traffic_Calming">
+                <span class="hazard-icon">⚠️</span>
+                <span class="hazard-name">Traffic Calming</span>
+              </div>
+              <div class="hazard-toggle-card" data-field="Bump">
+                <span class="hazard-icon">〰️</span>
+                <span class="hazard-name">Speed Bump</span>
+              </div>
+              <div class="hazard-toggle-card" data-field="Station">
+                <span class="hazard-icon">🚉</span>
+                <span class="hazard-name">Transit Station</span>
+              </div>
+              <div class="hazard-toggle-card" data-field="Roundabout">
+                <span class="hazard-icon">🔄</span>
+                <span class="hazard-name">Roundabout</span>
+              </div>
+              <div class="hazard-toggle-card" data-field="Give_Way">
+                <span class="hazard-icon">🔻</span>
+                <span class="hazard-name">Give Way</span>
+              </div>
+              <div class="hazard-toggle-card" data-field="No_Exit">
+                <span class="hazard-icon">⛔</span>
+                <span class="hazard-name">No Exit</span>
+              </div>
+              <div class="hazard-toggle-card" data-field="Amenity">
+                <span class="hazard-icon">🏛️</span>
+                <span class="hazard-name">Amenity</span>
+              </div>
+            </div>
+
+            <!-- Live Client-Side Hazard Factor Preview -->
+            <div class="live-risk-bar-container">
+              <div class="risk-bar-header">
+                <span style="color: var(--text-muted); font-weight: 600;">Real-Time Environmental Risk Index</span>
+                <span id="live-risk-label" style="font-weight: 700; color: var(--accent-cyan);">24 / 100 (Low)</span>
+              </div>
+              <div class="risk-meter-track">
+                <div id="live-risk-fill" class="risk-meter-fill" style="width: 24%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div class="form-actions">
+            <button type="submit" id="btn-submit-prediction" class="btn-primary">
+              <span>🚀</span>
+              <span>Compute Severity Assessment</span>
+            </button>
+            <button type="reset" id="btn-reset-form" class="btn-secondary">Reset</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Right Column: Intelligence Results Panel -->
+      <section class="results-column">
+        <div class="glass-card results-card" id="results-panel">
+          
+          <!-- Empty State (Initial) -->
+          <div id="empty-state" class="empty-state">
+            <div class="empty-state-icon">📡</div>
+            <h3>Ready for Incident Assessment</h3>
+            <p>Select an evaluation preset above or adjust parameters and click <strong>Compute Severity Assessment</strong>.</p>
+          </div>
+
+          <!-- Loading State -->
+          <div id="loading-state" style="display: none; text-align: center; padding: 4rem 1.5rem;">
+            <div class="cold-start-icon" style="font-size: 2.5rem; margin-bottom: 1rem; display: inline-block;">⚙️</div>
+            <h3 style="font-size: 1.15rem; color: var(--text-primary); margin-bottom: 0.5rem;">Running Model Inference...</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">Evaluating environmental hazards & class probabilities</p>
+          </div>
+
+          <!-- Active Results View -->
+          <div id="active-results" style="display: none;">
+            
+            <!-- Radial SVG Gauge -->
+            <div class="gauge-wrapper">
+              <svg class="svg-gauge" viewBox="0 0 200 200">
+                <circle class="gauge-bg" cx="100" cy="100" r="90"></circle>
+                <circle id="gauge-circle" class="gauge-progress" cx="100" cy="100" r="90"></circle>
+              </svg>
+              <div class="gauge-center-content">
+                <div id="gauge-confidence" class="gauge-confidence-val">85%</div>
+                <div class="gauge-confidence-label">Confidence</div>
+              </div>
+            </div>
+
+            <!-- Severity Pill Banner -->
+            <div id="severity-banner" class="severity-banner sev-2">
+              <div id="sev-badge-title" class="sev-title">Level 2 - Moderate Disruption</div>
+              <div id="sev-badge-desc" class="sev-desc">Partial lane obstruction, moderate traffic queue</div>
+            </div>
+
+            <!-- Multi-Vector Risk Breakdown -->
+            <div class="risk-vectors-box">
+              <div class="vector-row">
+                <span class="vector-name">Weather Vulnerability</span>
+                <div class="vector-bar-wrap">
+                  <div id="bar-weather" class="vector-bar-fill" style="width: 45%; background: var(--accent-cyan);"></div>
+                </div>
+                <span id="score-weather" class="vector-score">45%</span>
+              </div>
+              <div class="vector-row">
+                <span class="vector-name">Infrastructure Hazard</span>
+                <div class="vector-bar-wrap">
+                  <div id="bar-infra" class="vector-bar-fill" style="width: 35%; background: var(--accent-indigo);"></div>
+                </div>
+                <span id="score-infra" class="vector-score">35%</span>
+              </div>
+              <div class="vector-row">
+                <span class="vector-name">Temporal Congestion</span>
+                <div class="vector-bar-wrap">
+                  <div id="bar-temporal" class="vector-bar-fill" style="width: 50%; background: var(--severity-moderate);"></div>
+                </div>
+                <span id="score-temporal" class="vector-score">50%</span>
+              </div>
+            </div>
+
+            <!-- Key Contributing Factors -->
+            <div class="factors-box">
+              <div class="factors-title">Primary Risk Drivers</div>
+              <ul id="factors-list" class="factors-list">
+                <li>Clear conditions with routine daytime traffic</li>
+              </ul>
+            </div>
+
+            <!-- Emergency Recommendations -->
+            <div class="recommendations-box">
+              <h4><span>🚨</span> Dispatch & Safety Protocols</h4>
+              <ul id="recommendations-list" class="recommendations-list">
+                <li>Deploy standard traffic documentation unit.</li>
+              </ul>
+            </div>
+
+            <!-- Results Action Row -->
+            <div class="results-actions-row">
+              <button type="button" id="btn-copy-brief" class="btn-sub-action">
+                <span>📋</span>
+                <span id="copy-brief-text">Copy Incident Brief</span>
+              </button>
+              <button type="button" id="btn-print-report" class="btn-sub-action">
+                <span>🖨️</span>
+                <span>Export Report</span>
+              </button>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- API Settings Modal -->
+  <div id="settings-modal" class="modal-overlay" style="display: none;">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">API Connection Manager</h3>
+        <button type="button" id="btn-close-settings" class="btn-close-modal">✕</button>
+      </div>
+
+      <div class="modal-input-group">
+        <label for="api-url-input">Backend REST API Endpoint</label>
+        <input type="url" id="api-url-input" class="modal-input" placeholder="https://your-backend-api.onrender.com (or set BACKEND_API_URL in Vercel)">
+        <div class="quick-urls-row">
+          <button type="button" class="chip-btn" id="btn-set-local">Local Dev (http://localhost:8000)</button>
+          <button type="button" class="chip-btn" id="btn-reset-env">Reload from Vercel Env</button>
+        </div>
+      </div>
+
+      <!-- Test Connection Readout -->
+      <div id="connection-test-result" class="test-status-box">
+        <span id="test-status-msg" style="color: var(--text-secondary);">Click "Test Ping" to verify connection.</span>
+        <button type="button" id="btn-test-ping" class="chip-btn" style="background: rgba(14, 165, 233, 0.2); color: #38bdf8; font-weight: 700;">Test Ping</button>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" id="btn-cancel-settings" class="btn-secondary" style="padding: 0.65rem 1rem;">Cancel</button>
+        <button type="button" id="btn-save-settings" class="btn-primary" style="padding: 0.65rem 1.25rem; font-size: 0.9rem;">Save Configuration</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Client-Side Architecture Scripts -->
+  <script src="js/env-config.js"></script>
+  <script src="js/result.js"></script>
+  <script src="js/form.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
